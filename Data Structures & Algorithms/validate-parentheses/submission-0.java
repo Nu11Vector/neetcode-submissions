@@ -1,0 +1,22 @@
+class Solution {
+    public boolean isValid(String s) {
+        Deque<Character> dq= new ArrayDeque<>();
+        for(char ch: s.toCharArray()){
+            if(ch=='{' || ch=="[" || ch== "("){
+                dq.push(ch);
+            }
+            else{
+            if(st.isEmpty()) return false;
+            ch top = dq.pop();
+            if(ch == ')' && top != '(') return false;
+            if(ch == '}' && top != '{') return false;
+            if(ch == ']' && top != '[') return false;
+    }
+            }
+             return dq.isEmpty();
+
+        }
+
+        
+    }
+
