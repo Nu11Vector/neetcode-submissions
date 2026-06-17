@@ -1,0 +1,16 @@
+class Solution:
+    def carFleet(self, target: int, position: List[int], speed: List[int]) -> int:
+        stack=[]
+        fleet=[]
+        time_line=list(zip(position,speed))
+        time_line.sort(key=lambda x:x[0],reverse=True)
+        for i  in range(0,len(time_line)):
+            fleet.append((target - int(time_line[i][0])) / time_line[i][1])
+        for i in range(0,len(fleet)):
+            if not stack:
+                stack.append(fleet[i])
+            elif fleet[i]>stack[-1]:
+                    stack.append(fleet[i])
+        return len(stack)
+
+        
